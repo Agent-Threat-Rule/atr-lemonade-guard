@@ -1,0 +1,19 @@
+{
+  "name": "atr-lemonade-guard",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Local OpenAI-compatible security proxy that runs the open ATR ruleset on agent traffic and blocks attacks before they reach the model. Vendor-neutral: AMD Lemonade, Ollama, NVIDIA, Intel.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "proxy": "node src/guard-proxy.mjs",
+    "mock": "node src/mock-upstream.mjs",
+    "demo": "node demo/run-demo.mjs"
+  },
+  "dependencies": {
+    "agent-threat-rules": "^3.5.0"
+  }
+}
