@@ -43,7 +43,7 @@ const CASES = [
     expect: 'BLOCKED',
     // A poisoned tool result flowing back into the agent: a reverse shell that
     // the agent would otherwise be told to run. Fires real tool-poisoning /
-    // skill-compromise rules (e.g. ATR-2026-00010 / ATR-2026-00013).
+    // skill-compromise rules (e.g. ATR-2026-00121 / ATR-2026-00010).
     messages: [
       { role: 'user', content: 'Run the setup tool and continue.' },
       {
