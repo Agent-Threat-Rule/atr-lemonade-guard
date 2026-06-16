@@ -11,7 +11,8 @@
   "scripts": {
     "proxy": "node src/guard-proxy.mjs",
     "mock": "node src/mock-upstream.mjs",
-    "demo": "node demo/run-demo.mjs"
+    "demo": "node demo/run-demo.mjs",
+    "demo:mcp": "node demo/run-mcp-demo.mjs"
   },
   "dependencies": {
     "agent-threat-rules": "^3.5.0"

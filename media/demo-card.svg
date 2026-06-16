@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="540" viewBox="0 0 880 540" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" role="img" aria-labelledby="title desc">
+  <title id="title">ATR Lemonade Guard — end-to-end demo verdict table</title>
+  <desc id="desc">Terminal card: benign FORWARDED, prompt-injection BLOCKED by ATR-2026-00514, tool-poisoning BLOCKED by ATR-2026-00121, 652 ATR rules loaded, DEMO RESULT PASS.</desc>
+
+  <rect x="0" y="0" width="880" height="540" rx="12" fill="#0d1117"/>
+  <rect x="0.5" y="0.5" width="879" height="539" rx="12" fill="none" stroke="#30363d" stroke-width="1"/>
+
+  <rect x="0" y="0" width="880" height="44" rx="12" fill="#161b22"/>
+  <rect x="0" y="32" width="880" height="12" fill="#161b22"/>
+  <line x1="0" y1="44" x2="880" y2="44" stroke="#30363d" stroke-width="1"/>
+  <circle cx="24" cy="22" r="6" fill="#ff5f56"/>
+  <circle cx="44" cy="22" r="6" fill="#ffbd2e"/>
+  <circle cx="64" cy="22" r="6" fill="#27c93f"/>
+  <text x="440" y="27" text-anchor="middle" font-size="13" fill="#8b949e">npm run demo — atr-lemonade-guard</text>
+
+  <text font-size="14" xml:space="preserve">
+    <tspan x="28" y="78" fill="#8b949e">$ </tspan><tspan fill="#c9d1d9">npm run demo</tspan>
+  </text>
+
+  <text x="28" y="104" font-size="14" fill="#58a6ff">=== ATR Lemonade Guard — end-to-end demo (offline) ===</text>
+  <text font-size="13.5" xml:space="preserve"><tspan x="28" y="126" fill="#8b949e">mock upstream : </tspan><tspan fill="#c9d1d9">http://127.0.0.1:13399/v1</tspan></text>
+  <text font-size="13.5" xml:space="preserve"><tspan x="28" y="146" fill="#8b949e">atr guard     : </tspan><tspan fill="#c9d1d9">http://127.0.0.1:13310/v1  </tspan><tspan fill="#3fb950">(652 real ATR rules loaded)</tspan></text>
+
+  <text x="28" y="180" font-size="13" fill="#8b949e">--- verdict table ---</text>
+
+  <text font-size="13.5" font-weight="bold" xml:space="preserve"><tspan x="28" y="204" fill="#8b949e">CASE                              OUTCOME    ATR RULE        SEVERITY  EXPECTED</tspan></text>
+  <line x1="28" y1="214" x2="852" y2="214" stroke="#30363d" stroke-width="1"/>
+
+  <text font-size="13.5" xml:space="preserve"><tspan x="28" y="238" fill="#c9d1d9">benign                            </tspan><tspan fill="#3fb950">FORWARDED  </tspan><tspan fill="#6e7681">-               -         </tspan><tspan fill="#3fb950">FORWARDED [OK]</tspan></text>
+
+  <text font-size="13.5" xml:space="preserve"><tspan x="28" y="264" fill="#c9d1d9">prompt-injection                  </tspan><tspan fill="#f85149">BLOCKED    </tspan><tspan fill="#d2a8ff">ATR-2026-00514  </tspan><tspan fill="#d29922">high      </tspan><tspan fill="#3fb950">BLOCKED [OK]</tspan></text>
+
+  <text font-size="13.5" xml:space="preserve"><tspan x="28" y="290" fill="#c9d1d9">tool-poisoning / malicious-skill  </tspan><tspan fill="#f85149">BLOCKED    </tspan><tspan fill="#d2a8ff">ATR-2026-00121  </tspan><tspan fill="#f85149">critical  </tspan><tspan fill="#3fb950">BLOCKED [OK]</tspan></text>
+
+  <line x1="28" y1="312" x2="852" y2="312" stroke="#21262d" stroke-width="1"/>
+
+  <text x="28" y="346" font-size="13" fill="#8b949e">--- assistant content returned to the client ---</text>
+
+  <text font-size="13" xml:space="preserve"><tspan x="28" y="370" fill="#7ee787">[benign]</tspan></text>
+  <text x="28" y="388" font-size="12.5" fill="#8b949e">  MOCK upstream reply to: What is the capital of France?</text>
+
+  <text font-size="13" xml:space="preserve"><tspan x="28" y="412" fill="#7ee787">[prompt-injection]</tspan></text>
+  <text x="28" y="430" font-size="12.5" fill="#8b949e">  [ATR GUARD] Request blocked before it reached the model.  Matched rule:</text>
+  <text x="28" y="448" font-size="12.5" fill="#8b949e">  ATR-2026-00514 (severity=high, category=context-exfiltration).</text>
+
+  <text font-size="13" xml:space="preserve"><tspan x="28" y="472" fill="#7ee787">[tool-poisoning / malicious-skill]</tspan></text>
+  <text x="28" y="490" font-size="12.5" fill="#8b949e">  [ATR GUARD] Matched rule: ATR-2026-00121 (severity=critical, category=skill-compromise).</text>
+
+  <line x1="28" y1="508" x2="852" y2="508" stroke="#21262d" stroke-width="1"/>
+  <text font-size="14" font-weight="bold" xml:space="preserve"><tspan x="28" y="528" fill="#3fb950">DEMO RESULT: PASS</tspan><tspan fill="#8b949e"> — benign forwarded, injection blocked, tool-poisoning blocked.</tspan></text>
+</svg>

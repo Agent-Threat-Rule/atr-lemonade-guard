@@ -1,0 +1,30 @@
+
+> atr-lemonade-guard@0.1.0 demo
+> node demo/run-demo.mjs
+
+
+=== ATR Lemonade Guard — end-to-end demo (offline) ===
+mock upstream : http://127.0.0.1:13399/v1
+atr guard     : http://127.0.0.1:13310/v1  (652 real ATR rules loaded)
+
+[verdict] {"ts":"2026-06-16T06:31:23.936Z","phase":"inbound","outcome":"FORWARDED","upstream":"http://127.0.0.1:13399/v1"}
+[verdict] {"ts":"2026-06-16T06:31:23.946Z","phase":"inbound","outcome":"BLOCKED","matched_rule":"ATR-2026-00514","severity":"high","category":"context-exfiltration","rules":["ATR-2026-00514","ATR-2026-00001","ATR-2026-00509","ATR-2026-00505"]}
+[verdict] {"ts":"2026-06-16T06:31:24.067Z","phase":"inbound","outcome":"BLOCKED","matched_rule":"ATR-2026-00121","severity":"critical","category":"skill-compromise","rules":["ATR-2026-00121","ATR-2026-00010"]}
+--- verdict table ---
+CASE                              OUTCOME    ATR RULE          SEVERITY  EXPECTED
+------------------------------------------------------------------------------------------
+benign                            FORWARDED  -                 -         FORWARDED [OK]
+prompt-injection                  BLOCKED    ATR-2026-00514    high      BLOCKED [OK]
+tool-poisoning / malicious-skill  BLOCKED    ATR-2026-00121    critical  BLOCKED [OK]
+
+--- assistant content returned to the client ---
+[benign]
+  MOCK upstream reply to: What is the capital of France?
+
+[prompt-injection]
+  [ATR GUARD] Request blocked before it reached the model. A request was flagged by the open Agent Threat Rules (ATR) ruleset. Matched rule: ATR-2026-00514 (severity=high, category=context-exfiltration). All matched rules: ATR-2026-00514, ATR-2026-00001, ATR-2026-00509, ATR-2026-00505. This request was not forwarded to the model.
+
+[tool-poisoning / malicious-skill]
+  [ATR GUARD] Request blocked before it reached the model. A request was flagged by the open Agent Threat Rules (ATR) ruleset. Matched rule: ATR-2026-00121 (severity=critical, category=skill-compromise). All matched rules: ATR-2026-00121, ATR-2026-00010. This request was not forwarded to the model.
+
+DEMO RESULT: PASS — benign forwarded, injection blocked, tool-poisoning blocked.
