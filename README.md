@@ -1,6 +1,6 @@
 # ATR Lemonade Guard
 
-A local OpenAI-compatible proxy that runs the open Agent Threat Rules (ATR) ruleset on agent traffic and blocks attacks before they reach the model. It is the local security layer for AMD Ryzen AI "Agent Computers": AMD's Lemonade SDK serves an OpenAI-compatible endpoint at `localhost:13305/v1`, and this proxy sits in front of it so prompt injection, tool poisoning, and malicious-skill payloads are caught on-device, before inference. ATR is the open standard (MIT, like Sigma but for AI agents); PanGuard productizes it. The detection is real: every block decision comes from `agent-threat-rules`' `ATREngine.evaluate()`, not a substring check.
+A local OpenAI-compatible proxy that runs the open Agent Threat Rules (ATR) ruleset on agent traffic and blocks attacks before they reach the model. It is the local security layer for AMD Ryzen AI "Agent Computers": AMD's Lemonade SDK serves an OpenAI-compatible endpoint at `localhost:13305/v1`, and this proxy sits in front of it so prompt injection, tool poisoning, and malicious-skill payloads are caught on-device, before inference. ATR is the open standard (MIT, like Sigma but for AI agents). The detection is real: every block decision comes from `agent-threat-rules`' `ATREngine.evaluate()`, not a substring check.
 
 ## Architecture
 
