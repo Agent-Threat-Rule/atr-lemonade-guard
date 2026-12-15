@@ -10,6 +10,9 @@
 //
 // node:http + global fetch only. No express, no extra deps.
 
+import { fileURLToPath } from 'node:url';
+import path from 'node:path';
+
 import http from 'node:http';
 import { getEngine, scanMessage, scanResponse, summarizeMatches } from './atr-scan.mjs';
 
@@ -222,7 +225,7 @@ export async function startGuardProxy({ host = HOST, port = PORT } = {}) {
 }
 
 // Allow running standalone: `node src/guard-proxy.mjs`
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) {
   startGuardProxy().then(({ url, rulesLoaded }) => {
     console.log(
       `[atr-guard] listening at ${url} | ${rulesLoaded} ATR rules loaded | upstream=${UPSTREAM_URL}`
